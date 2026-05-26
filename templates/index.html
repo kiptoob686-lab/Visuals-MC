@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MC Visuals | Premium Photography</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+        :root {
+            --bg: #050816;
+            --glass: rgba(255,255,255,0.06);
+            --border: rgba(255,255,255,0.12);
+            --primary: #00f5ff;
+            --secondary: #8b5cf6;
+            --text: #ffffff;
+            --muted: #b6b6c7;
+            --shadow: 0 20px 50px rgba(0,0,0,0.4);
+            --radius: 24px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, rgba(0,245,255,0.15), transparent 30%),
+                        radial-gradient(circle at bottom right, rgba(139,92,246,0.2), transparent 30%),
+                        var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Decorative blur elements */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            filter: blur(100px);
+            z-index: -1;
+        }
+        body::before { width: 600px; height: 600px; background: rgba(0,245,255,0.05); top: -200px; left: -100px; }
+        body::after { width: 500px; height: 500px; background: rgba(139,92,246,0.08); bottom: -200px; right: -100px; }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        header p {
+            color: var(--primary);
+            letter-spacing: 4px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        header h1 {
+            font-size: clamp(4rem, 12vw, 9rem);
+            line-height: 0.9;
+            font-weight: 900;
+            background: linear-gradient(to right, #fff, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: start;
+        }
+
+        .floating-card, .form-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: var(--radius);
+            transition: 0.4s ease;
+        }
+
+        .floating-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+
+        .form-card h2 { font-size: 2.5rem; margin-bottom: 30px; font-weight: 800; }
+
+        form { display: flex; flex-direction: column; gap: 20px; }
+
+        input, select {
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            outline: none;
+            transition: 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(0,245,255,0.2);
+        }
+
+        button {
+            border: none;
+            padding: 18px 20px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.35s ease;
+        }
+
+        button:hover { transform: translateY(-3px); filter: brightness(1.1); }
+
+        .alert {
+            background: rgba(0,255,170,0.12);
+            border: 1px solid rgba(0,255,170,0.3);
+            color: #9effdb;
+            padding: 18px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 { font-size: 4rem; }
+            .floating-card, .form-card { padding: 25px; }
+            .form-card h2 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <p>PREMIUM PHOTOGRAPHY EXPERIENCE</p>
+    <h1>MC<br>VISUALS</h1>
+</header>
+
+<main class="container">
+    <div class="hero-grid">
+        <section class="floating-card">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Cinematic Visuals</h2>
+            <p style="line-height: 1.8; color: var(--muted); margin-bottom: 30px;">
+                We create luxury photography and video experiences for weddings,
+                portraits, commercial brands, and elite events.
+            </p>
+            <div style="display:flex; gap:15px; flex-wrap:wrap;">
+                <button>Explore Portfolio</button>
+                 <a href="http://127.0.0.1:5000/login">
+           <button>login</button>
+        </a>
+      <a href="http://127.0.0.1:5000/contact-us">        <button style="background: transparent; border:1px solid rgba(255,255,255,0.1);">Contact Us</button>
+      </a> </div>
+        
+        </section>
+
+        <section class="form-card">
+            {% with messages = get_flashed_messages() %}
+              {% if messages %}
+                {% for message in messages %}
+                  <div class="alert">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+
+            <h2>Book Your Shoot</h2>
+            <form action="/book" method="POST">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="tel" name="phone" placeholder="Phone Number" required>
+                <input type="date" name="event_date" required>
+                <select name="service_type">
+                    <option value="PORTRAIT">Portrait Session</option>
+                    <option value="WEDDING">Wedding Coverage</option>
+                    <option value="COMMERCIAL">Commercial Production</option>
+                </select>
+                <button type="submit">Book Appointment →</button>
+            </form>
+        </section>
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact us-MC visuals</title>
+    <style>
+        
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+    --bg: #050816;
+    --card: rgba(255,255,255,0.08);
+    --glass: rgba(255,255,255,0.06);
+    --border: rgba(255,255,255,0.12);
+    --primary: #00f5ff;
+    --secondary: #8b5cf6;
+    --accent: #ff4ecd;
+    --text: #ffffff;
+    --muted: #b6b6c7;
+    --shadow: 0 20px 50px rgba(0,0,0,0.4);
+    --radius: 24px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(0,245,255,0.15), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(139,92,246,0.2), transparent 30%),
+        var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: rgba(0,245,255,0.05);
+    filter: blur(100px);
+    top: -200px;
+    left: -100px;
+    z-index: -1;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: rgba(139,92,246,0.08);
+    filter: blur(100px);
+    bottom: -200px;
+    right: -100px;
+    z-index: -1;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+}
+
+header p {
+    color: var(--primary);
+    letter-spacing: 4px;
+    font-size: 14px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+header h1 {
+    font-size: clamp(4rem, 12vw, 9rem);
+    line-height: 0.9;
+    font-weight: 900;
+    background: linear-gradient(to right, #fff, #00f5ff, #8b5cf6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(0,245,255,0.2);
+}
+
+.contact-container {
+    background: var(--glass);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+    border-radius: var(--radius);
+    padding: 40px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+}
+
+.contact-container::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.06),
+        transparent
+    );
+    transform: translateX(-100%);
+    transition: 1s;
+}
+
+.contact-container:hover::before {
+    transform: translateX(100%);
+}
+
+.contact-container h1 {
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+input,#input,
+select {
+    width: 100%;
+    padding: 18px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.05);
+    color: white;
+    font-size: 16px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+input,#input:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(0,245,255,0.3);
+    transform: translateY(-2px);
+}
+
+button {
+    border: none;
+    padding: 18px 20px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.35s ease;
+    box-shadow: 0 15px 35px rgba(0,245,255,0.25);
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0,245,255,0.4);
+}
+
+.footer {
+    background-color: #1f2421;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeInUp 2s ease-in-out forwards 2.5s; /* Fade-up footer animation */
+}
+.footer p {
+    font-size: 14px;
+}
+
+    </style>
+</head>
+<body><div class="contaioner">
+    <div class="contact-container">
+        <h1>Contact us</h1>
+        <form action="#" method="post">
+            <input type="email" name="" id="" placeholder="enter your email address">
+           <textarea name="" id="input" placeholder="add comment"></textarea>
+            <button type="submit">submit</button>
+        </form>
+        <div class="comments">
+            <div id="comment"></div>
+        </div>
+    </div>
+    </div>
+        <div class="footer">
+            &copy;2026 MC visuals all rights reserved
+            <div class="socials">
+                <a href="http://"><i class="instagram"></i></a>
+                <a href="http://"><i class="whatsapp"></i></a>
+                <a href="http://"><i class="tiktok"></i></a>
+                <a href="http://"><i class="twitter"></i></a>
+                <a href="http://"><i class="telegram"></i></a>
+                <a href="http://"><i class="facebook"></i></a>
+            </div>
+            <a href="tel:+254 786520469"> call us</a>
+            <a href="mailto: MCvisuals @gmail.com">send us an email</a>
+        </div>
+</body>
+</html>
